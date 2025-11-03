@@ -14,12 +14,31 @@
 #include <cstring>
 #include <iostream>
 #include <vector>
+#include <string>
 
 // Do not use "using namespace std;"
 
 namespace sjtu {
 class int2048 {
-  // todo
+  // Internal representation: sign and base-1e9 little-endian digits
+  // sign: 0 for zero, +1 for positive, -1 for negative
+  int sign_;
+  std::vector<int> d_;
+
+  static constexpr int BASE = 1000000000; // 1e9
+  static constexpr int BASE_DIGS = 9;
+
+  // helpers
+  void trim();
+  static int abs_cmp(const int2048 &a, const int2048 &b);
+  static void abs_add_to(std::vector<int> &a, const std::vector<int> &b);
+  static void abs_sub_from(std::vector<int> &a, const std::vector<int> &b); // assumes |a|>=|b|
+
+  static int2048 mul_naive(const int2048 &a, const int2048 &b);
+  static int2048 mul_fft(const int2048 &a, const int2048 &b);
+
+  static void divmod_abs(const int2048 &a, const int2048 &b, int2048 &q, int2048 &r);
+  static int2048 from_base_chunks(const std::vector<int> &chunks); // base=BASE
 public:
   // Constructors
   int2048();
